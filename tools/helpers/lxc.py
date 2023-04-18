@@ -209,6 +209,9 @@ def generate_session_lxc_config(args, session):
     if not make_entry(session["waydroid_data"], "data", options="rbind 0 0"):
         raise OSError("Failed to bind userdata")
 
+    if not make_entry("/dev/shm/com.igg.android.iggchat", "data/data/com.igg.android.iggchat", options="rbind 0 0"):
+        raise OSError("Failed to bind iggchat")
+
     lxc_path = tools.config.defaults["lxc"] + "/waydroid"
     config_nodes_tmp_path = args.work + "/config_session"
     config_nodes = open(config_nodes_tmp_path, "w")
