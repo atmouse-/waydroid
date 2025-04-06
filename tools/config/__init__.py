@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import os
 import pwd
+import platform
 
 #
 # Exported functions
@@ -58,6 +59,7 @@ session_defaults = {
     "user_name": pwd.getpwuid(os.getuid()).pw_name,
     "user_id": str(os.getuid()),
     "group_id": str(os.getgid()),
+    "platform_arch": platform.machine(),
     "host_user": os.path.expanduser("~"),
     "pid": str(os.getpid()),
     "xdg_data_home": str(os.environ.get('XDG_DATA_HOME', os.path.expanduser("~") + "/.local/share")),
@@ -69,7 +71,7 @@ session_defaults = {
     "background_start": "true"
 }
 session_defaults["waydroid_user_state"] = session_defaults["xdg_data_home"] + "/waydroid"
-session_defaults["waydroid_data"] = session_defaults["waydroid_user_state"] + "/data"
+session_defaults["waydroid_data"] = session_defaults["waydroid_user_state"] + "/" + session_defaults["platform_arch"] + "/data"
 if session_defaults["pulse_runtime_path"] == "None":
     session_defaults["pulse_runtime_path"] = session_defaults["xdg_runtime_dir"] + "/pulse"
 
