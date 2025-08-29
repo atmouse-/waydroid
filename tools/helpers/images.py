@@ -179,8 +179,8 @@ def mount_rootfs(args, images_dir, session):
                 args, "/vendor/odm", tools.config.defaults["rootfs"] + "/odm_extra")
 
     make_prop(args, session, args.work + "/waydroid.prop")
-    helpers.mount.bind_file(args, args.work + "/waydroid.prop",
-                            tools.config.defaults["rootfs"] + "/vendor/waydroid.prop")
+    #helpers.mount.bind_file(args, args.work + "/waydroid.prop",
+    #                        tools.config.defaults["rootfs"] + "/vendor/waydroid.prop")
 
 def umount_rootfs(args):
     helpers.mount.umount_all(args, tools.config.defaults["rootfs"])
